@@ -1,75 +1,168 @@
 # Team Task Manager
 
-Full-stack app.
+A full-stack collaborative task management web application that helps teams manage projects, assign tasks, track progress, and monitor deadlines with role-based access control.
 
-- **Frontend**: React + Vite + Tailwind CSS
-- **Backend**: Node.js + Express
-- **Database**: MongoDB Atlas + Mongoose
-- **Auth**: JWT + bcrypt
+## Live Demo
+
+* Frontend: https://team-task-manager-app-virid.vercel.app
+* Backend API: https://team-task-manager-app-production-ce10.up.railway.app
+
+## Tech Stack
+
+### Frontend
+
+* React.js
+* Vite
+* Tailwind CSS
+* React Router
+* Axios
+
+### Backend
+
+* Node.js
+* Express.js
+* MongoDB
+* Mongoose
+
+### Authentication
+
+* JWT Authentication
+* bcrypt password hashing
 
 ## Features
 
-- Auth: signup/login/logout, protected routes, roles (admin/member)
-- Projects + Tasks CRUD
-- Kanban view + table view for tasks
-- Dark mode toggle
-- Toast notifications, loading & empty states
-- Activity logs (backend)
+* User Signup/Login
+* JWT-based Authentication
+* Role-based Access (Admin / Member)
+* Project Management
+* Task Creation & Assignment
+* Task Status Tracking
+* Dashboard Overview
+* Kanban & Table Task Views
+* Dark Mode
+* Toast Notifications
+* Responsive Modern UI
+* Protected Routes
+* Activity Logs
 
-## Folder structure
+## Folder Structure
 
-- `client/` frontend
-- `server/` backend API
+team-task-manager/
+├── client/   # Frontend
+└── server/   # Backend
 
-## Run locally
+## Run Locally
 
-### 1) Backend
+### Backend Setup
 
-In `server/`:
+Go to server folder:
 
-- Copy `server/.env.example` → `server/.env`
-- Set `MONGODB_URI` and `JWT_SECRET`
-- Run:
-  - `npm install`
-  - `npm run dev`
+```bash
+cd server
+```
 
-### 2) Frontend
+Install dependencies:
 
-In `client/`:
+```bash
+npm install
+```
 
-- Copy `client/.env.example` → `client/.env`
-- Run:
-  - `npm install`
-  - `npm run dev`
+Create `.env` file:
 
-Open the app at `http://localhost:5173`.
+```env
+PORT=5000
+MONGODB_URI=your_mongodb_url
+JWT_SECRET=your_secret_key
+JWT_EXPIRES_IN=7d
+CLIENT_ORIGIN=http://localhost:5173
+```
 
-## Deploy to Railway
+Run backend:
 
-### Backend (recommended as a Railway service)
+```bash
+npm run dev
+```
 
-1. Create a new Railway project → **New Service** → deploy from this repo.
-2. Set **Root Directory** to `team-task-manager/server`
-3. Set environment variables:
-   - `MONGODB_URI`
-   - `JWT_SECRET`
-   - `JWT_EXPIRES_IN` (optional)
-   - `ADMIN_INVITE_CODE` (optional)
-   - `CLIENT_ORIGIN` (comma-separated list). Example:
-     - `https://your-frontend-domain.com,http://localhost:5173`
-4. Railway will run:
-   - Build: `npm install`
-   - Start: `npm start`
+### Frontend Setup
 
-### Frontend (Railway or any static host)
+Go to client folder:
 
-If you deploy the frontend to Railway:
-1. Create another Railway service with **Root Directory** `team-task-manager/client`
-2. Set env var:
-   - `VITE_API_BASE_URL` = your backend Railway URL
-3. Commands:
-   - Build: `npm install && npm run build`
-   - Start: `npm run preview -- --host 0.0.0.0 --port $PORT`
+```bash
+cd client
+```
 
-Alternatively, deploy the frontend to Vercel/Netlify and set `VITE_API_BASE_URL`.
+Install dependencies:
 
+```bash
+npm install
+```
+
+Create `.env` file:
+
+```env
+VITE_API_URL=https://team-task-manager-app-production-ce10.up.railway.app
+```
+
+Run frontend:
+
+```bash
+npm run dev
+```
+
+Open:
+http://localhost:5173
+
+## Deployment
+
+### Backend Deployment (Railway)
+
+* Deployed on Railway
+* Root Directory: `server`
+* Environment variables configured
+* MongoDB connected
+
+### Frontend Deployment (Vercel)
+
+* Deployed on Vercel
+* Root Directory: `client`
+* Connected to Railway backend API
+
+## Environment Variables
+
+### Backend
+
+```env
+PORT=
+MONGODB_URI=
+JWT_SECRET=
+JWT_EXPIRES_IN=
+CLIENT_ORIGIN=
+ADMIN_INVITE_CODE=
+```
+
+### Frontend
+
+```env
+VITE_API_URL=
+```
+
+## API Routes
+
+### Auth
+
+* POST `/api/auth/signup`
+* POST `/api/auth/login`
+
+### Projects
+
+* GET `/api/projects`
+* POST `/api/projects`
+
+### Tasks
+
+* GET `/api/tasks`
+* POST `/api/tasks`
+
+## Author
+
+Ayesha Cherkuri
